@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我们的恋爱纪念日</title>
+    <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Zeyada&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+        <div class="bg-animated">
+            <div class="ribbon"></div>
+            <div class="ribbon ribbon2"></div>
+            <div class="ribbon ribbon3"></div>
+        </div>
+        <div class="art-names">wjc <span class="heart-icon">♥</span> jhh</div>
+    <div class="container">
+        <h1>我们的恋爱纪念日</h1>
+        <p class="date">2018年11月22日</p>
+        <p class="days" id="daysTogether"></p>
+        <p class="full-time" id="fullTime"></p>
+        <audio id="bgm" src="music.mp3" loop></audio>
+        <button id="musicIcon" title="播放/暂停音乐">
+            <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="15" fill="#fff" fill-opacity="0.7"/>
+                <path d="M12 10v12l10-6-10-6z" fill="#ff69b4"/>
+            </svg>
+        </button>
+        <div class="desc">
+            <p>感谢相遇，感谢陪伴。<br>愿我们一直走下去。</p>
+        </div>
+    </div>
+        <div class="comic-bg"></div>
+    <script>
+        // 创建飘落的爱心和樱花
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '♥';
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            heart.style.color = '#ff69b4';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        function createSakura() {
+            const sakura = document.createElement('div');
+            sakura.innerHTML = '🌸';
+            sakura.className = 'heart';
+            sakura.style.left = Math.random() * 100 + 'vw';
+            sakura.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            sakura.style.fontSize = (Math.random() * 8 + 18) + 'px';
+            document.body.appendChild(sakura);
+            
+            setTimeout(() => {
+                sakura.remove();
+            }, 10000);
+        }
+        
+    // 每0.8秒创建一个爱心，每1.2秒创建一个樱花
+    setInterval(createHeart, 800);
+    setInterval(createSakura, 1200);
+        // 计算天数、时分秒和年月日时分秒
+        function updateTime() {
+            const startDate = new Date(2018, 10, 22, 0, 0, 0); // 月份从0开始
+            const now = new Date();
+            let diff = now - startDate;
+            // 天数
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('daysTogether').textContent = `我们已经在一起 ${days} 天啦！`;
+
+            // 时分秒
+            let left = diff % (1000 * 60 * 60 * 24);
+            const hours = Math.floor(left / (1000 * 60 * 60));
+            left = left % (1000 * 60 * 60);
+            const minutes = Math.floor(left / (1000 * 60));
+            left = left % (1000 * 60);
+            const seconds = Math.floor(left / 1000);
+
+            // 年月日时分秒
+            let y = now.getFullYear() - 2018;
+            let m = now.getMonth() - 10;
+            let d = now.getDate() - 22;
+            if (d < 0) {
+                m--;
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                d += prevMonth.getDate();
+            }
+            if (m < 0) {
+                y--;
+                m += 12;
+            }
+            // 时分秒同上
+            document.getElementById('fullTime').textContent = `在一起：${y}年${m}月${d}天${hours}小时${minutes}分${seconds}秒`;
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // 音乐播放控制
+        const audio = document.getElementById('bgm');
+        const playBtn = document.getElementById('playBtn');
+        let isPlaying = false;
+        // 音乐播放控制（右上角图标）
+        const musicIcon = document.getElementById('musicIcon');
+        // 只声明一次 isPlaying
+        // let isPlaying = false; // 已在前面声明
+        musicIcon.onclick = function() {
+            if (isPlaying) {
+                audio.pause();
+                musicIcon.classList.remove('playing');
+            } else {
+                audio.play();
+                musicIcon.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        };
+        // 页面加载自动播放音乐
+        window.addEventListener('DOMContentLoaded', function() {
+            audio.play().then(() => {
+                isPlaying = true;
+                musicIcon.classList.add('playing');
+            }).catch(() => {
+                // 自动播放失败
+            });
+        });
+    </script>
+</body>
+</html>
